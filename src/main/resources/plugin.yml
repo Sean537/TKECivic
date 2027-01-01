@@ -1,0 +1,37 @@
+name: TKECivic
+version: ${version}
+main: top.ithink537.civic.Civic
+api-version: '1.21.11'
+depend: [AuthMe, LuckPerms, WorldEdit, WorldGuard, Residence, Vault]
+softdepend: [ChestShop, Essentials, Multiverse-Core]
+commands:
+  menu:
+    description: Open the game menu
+  menuitem:
+    description: Receive a menu book
+  capital:
+    description: Travel to the capital
+  setcapital:
+    description: Set the capital at your feet
+  guide:
+    description: Show game help
+  buildset:
+    description: Fill a WorldEdit selection
+  buildreplace:
+    description: Replace blocks in a WorldEdit selection
+  resource:
+    description: Named resource destinations
+  publicarea:
+    description: Protect a public building in the current selection
+
+  tkesethall:
+    permission: tkegate.sethall
+  tkejoin:
+    description: Choose wei, shu or wu
+  supply:
+    description: Government procurement
+  treasury:
+    description: Warehouse management
+permissions:
+  tkegate.sethall:
+    default: op

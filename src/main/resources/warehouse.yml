@@ -1,0 +1,5 @@
+# Base prices are built into TKECivic. Overrides are in 1/100 coin.
+# Use /treasury price WHEAT 2 to set two coins per item.
+# Use /treasury bind on a dedicated empty single chest to begin.
+goods: {}
+overrides: {}

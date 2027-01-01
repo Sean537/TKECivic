@@ -1,0 +1,34 @@
+plugins { id 'java' }
+group = 'top.ithink537'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+def pluginsDir = file(providers.gradleProperty('pluginsDir').getOrElse('../MCSV/plugins'))
+def pluginJars = fileTree(pluginsDir) {
+    include 'LuckPerms-Bukkit*.jar', 'Vault*.jar', 'worldedit-bukkit*.jar',
+            'worldguard-bukkit*.jar', 'Residence*.jar', 'ChestShop*.jar'
+}
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly pluginJars
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}
+tasks.named('processResources') {
+    filesMatching('plugin.yml') { expand(version: project.version) }
+}
+sourceSets { regression { compileClasspath += sourceSets.main.output; runtimeClasspath += sourceSets.main.output } }
+tasks.register('policyTest', JavaExec) {
+    dependsOn regressionClasses
+    classpath = sourceSets.regression.runtimeClasspath
+    mainClass = 'top.ithink537.civic.PolicyTest'
+    enableAssertions = true
+}
+tasks.named('test') { dependsOn 'policyTest' }
